@@ -4,13 +4,18 @@ import bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
-  const passwordHash = await bcrypt.hash('Admin123!', 10);
+  const passwordHash = await bcrypt.hash('admin', 10);
   await prisma.user.upsert({
-    where: { email: 'admin@kasirku.local' },
-    update: {},
+    where: { email: 'admin' },
+    update: {
+      name: 'Admin',
+      passwordHash,
+      role: Role.ADMIN,
+      isActive: true
+    },
     create: {
-      name: 'System Admin',
-      email: 'admin@kasirku.local',
+      name: 'Admin',
+      email: 'admin',
       passwordHash,
       role: Role.ADMIN
     }

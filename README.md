@@ -132,8 +132,8 @@ npm run dev
 ```
 
 Default login seed:
-- Email: `admin@kasirku.local`
-- Password: `Admin123!`
+- Email: `admin`
+- Password: `admin`
 
 ## 8) Deploy Production
 ### Vercel
